@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Instalar WLED (fork)</title>
+<title>Install WLED (fork)</title>
 <script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
 <style>
   :root { color-scheme: dark; }
@@ -25,25 +25,35 @@
   button:hover { background: #59b; }
   a { color: #7bd; }
   :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  section { max-width: 32rem; margin: 28px auto 0; }
+  section p + p { margin-top: 10px; }
+  h2 { margin: 0 0 6px; font-size: 1.125rem; }
   footer { font-size: .875rem; }
 </style>
 </head>
 <body>
 <main>
   <h1>WLED</h1>
-  <p>Este é um <a href="https://github.com/efranceschi/WLED/tree/16.1.0-audioreactive-v2">fork</a> do WLED.</p>
+  <p>This is an unofficial <a href="https://github.com/efranceschi/WLED/tree/16.1.0-audioreactive-v2">fork</a> of WLED.</p>
+  <section>
+    <h2>What is different?</h2>
+    <p>It is WLED 16.1.0 with one change: the built-in AudioReactive usermod is replaced by
+    <a href="https://github.com/MoonModules/WLED-AudioReactive-Usermod">Audioreactive V2</a>.</p>
+    <p>Official WLED sends sound sync by UDP multicast only. This version can also send it by
+    UDP broadcast, for networks that drop multicast. The option is off by default.</p>
+  </section>
   <div class="install">
     <esp-web-install-button manifest="manifest.json">
-      <button slot="activate">Instalar</button>
-      <p slot="unsupported">Abra esta página no Chrome ou no Edge, em um computador.</p>
-      <p slot="not-allowed">A instalação só funciona em uma página HTTPS.</p>
+      <button slot="activate">Install</button>
+      <p slot="unsupported">Open this page in Chrome or Edge on a computer.</p>
+      <p slot="not-allowed">Installing only works on an HTTPS page.</p>
     </esp-web-install-button>
   </div>
 </main>
 <footer>
-  <p>Créditos: Aircoookie e colaboradores do WLED.</p>
-  <p>Projeto oficial: <a href="https://github.com/wled/WLED">github.com/wled/WLED</a></p>
-  <p>Instalador: <a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a></p>
+  <p>Credits: Aircoookie and the WLED contributors.</p>
+  <p>Official project: <a href="https://github.com/wled/WLED">github.com/wled/WLED</a></p>
+  <p>Installer: <a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a></p>
 </footer>
 </body>
 </html>
